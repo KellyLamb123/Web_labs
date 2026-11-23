@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2048</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="game">
+    <header>
+      <h1>2048</h1>
+      <div class="score">
+        Очки
+        <strong id="score" aria-live="polite">0</strong>
+      </div>
+    </header>
+
+    <nav class="actions" aria-label="Действия игры">
+      <button id="restart" type="button">Начать заново</button>
+      <button id="undo" type="button">Отмена хода</button>
+      <button id="leaders" type="button">Рекорды</button>
+    </nav>
+
+    <div class="board" aria-label="Игровое поле 4 на 4">
+      <div id="cells" class="cells"></div>
+      <div id="tiles" class="tiles"></div>
+
+      <section id="end" class="end" hidden>
+        <h2 id="end-message">Игра окончена</h2>
+
+        <form id="result-form">
+          <label for="name">Ваше имя</label>
+          <input id="name" name="name" required autocomplete="given-name">
+          <button type="submit">Сохранить результат</button>
+        </form>
+
+        <button id="end-restart" type="button">Начать заново</button>
+      </section>
+    </div>
+
+    <div id="controls" class="controls" aria-label="Управление движением">
+      <button type="button" data-direction="up" aria-label="Вверх">↑</button>
+      <button type="button" data-direction="left" aria-label="Влево">←</button>
+      <button type="button" data-direction="down" aria-label="Вниз">↓</button>
+      <button type="button" data-direction="right" aria-label="Вправо">→</button>
+    </div>
+  </main>
+
+  <dialog id="leaders-dialog" aria-labelledby="leaders-title">
+    <h2 id="leaders-title">Топ-10 рекордов</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Имя</th>
+          <th scope="col">Очки</th>
+          <th scope="col">Дата</th>
+        </tr>
+      </thead>
+      <tbody id="records"></tbody>
+    </table>
+
+    <p id="empty-records">Пока нет сохранённых результатов.</p>
+    <button id="close-leaders" type="button">Закрыть</button>
+  </dialog>
+</body>
+</html>
