@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru" data-type="software">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Текущая погода и прогноз на три дня для вашего местоположения и любимых городов.">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <title>Погода — прогноз на три дня</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E☀️%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#weather">К прогнозу погоды</a>
+  <div class="app">
+    <header class="header">
+      <a class="brand" href="./" aria-label="Погода — главная"><span aria-hidden="true">☀</span> погода<span class="brand-dot">.</span></a>
+      <span class="header-note">На сегодня и на потом</span>
+      <button id="refresh" class="button secondary" type="button" disabled><span id="refresh-icon" aria-hidden="true">↻</span> <span id="refresh-label">Обновить</span></button>
+    </header>
+
+    <div id="storage-warning" class="notice" role="status" hidden></div>
+    <div class="workspace">
+      <aside class="sidebar" aria-labelledby="cities-title">
+        <div class="sidebar-heading"><h2 id="cities-title">Мои места</h2><span id="city-count" class="count">0</span></div>
+        <nav id="cities" class="cities" aria-label="Выбрать место для прогноза"></nav>
+        <button id="add-city" class="add-city" type="button"><span aria-hidden="true">＋</span> Добавить город</button>
+        <p class="sidebar-note">Ваши места сохранятся<br>до следующего визита.</p>
+      </aside>
+
+      <main id="weather" class="weather" tabindex="-1" aria-busy="true">
+        <div id="weather-content"></div>
+      </main>
+    </div>
+
+    <footer class="footer"><span>Планы меняются. Погода тоже.</span><span>Данные: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · Города: <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a></span></footer>
+  </div>
+
+  <dialog id="city-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <div class="dialog-heading"><h2 id="dialog-title">Добавить город</h2><button id="close-dialog" class="icon-button" type="button" aria-label="Закрыть окно">×</button></div>
+    <p id="dialog-description">Найдите город и выберите его из списка.</p>
+    <form id="city-form" novalidate>
+      <label for="city-input">Название города</label>
+      <div class="search-field"><span aria-hidden="true">⌕</span><input id="city-input" type="text" placeholder="Например, Санкт-Петербург" autocomplete="off" spellcheck="false" maxlength="100" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="city-suggestions" aria-describedby="search-status city-error"></div>
+      <p id="search-status" class="search-status" role="status">Введите хотя бы 2 символа.</p>
+      <ul id="city-suggestions" class="suggestions" role="listbox" aria-label="Найденные города" hidden></ul>
+      <p id="city-error" class="field-error" role="alert" hidden></p>
+      <button class="button primary submit-city" type="submit">Добавить город <span aria-hidden="true">↗</span></button>
+    </form>
+  </dialog>
+  <noscript><p class="notice">Для получения прогноза включите JavaScript в настройках браузера.</p></noscript>
+</body>
+</html>
